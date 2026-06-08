@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SearchCt</title>
+ <link rel="stylesheet" href="search.css" />
+</head>
+<body>
+ 
+  <div class="noise"></div>
+ 
+  <main class="container">
+ 
+    <header class="header">
+      <div class="logo">
+        <span class="logo__text">Search</span><span class="logo__accent">C++</span>
+        <div class="logo__dot"></div>
+      </div>
+      <p class="header__tagline">SearchData in time real</p>
+    </header>
+ 
+    <section class="search-section">
+ 
+      <div class="search-type"> <!---EMAIL E TELEFONE-->
+        <button class="type-btn active" data-type="email">Email</button>
+        <button class="type-btn" data-type="phone">Telefone</button>
+      </div>
+ 
+      <div class="search-box">
+        <div class="search-input-wrapper">
+          <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="Digite um nome"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="search-btn" id="searchBtn" aria-label="Buscar"> <!--BUSCADOR/LUPA-->
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="search-line"></div>
+      </div>
+ 
+      <div class="search-hint">
+        <span class="hint-key">enter</span> para buscar  resultados instantâneos
+      </div>
+ 
+    </section>
+ 
+  </main>
+ 
+  <script src="search.js"></script>
+ 
+</body>
+</html>

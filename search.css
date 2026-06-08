@@ -1,0 +1,206 @@
+:root {
+  --bg:       #0a0a0a;
+  --text:     #f0f0f0;
+  --muted:    #555;
+  --border:   #222;
+  --accent:   #c8ff00;
+  --accent-dim: rgba(200, 255, 0, 0.12);
+ 
+  --font-display: 'Syne', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+ 
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+ 
+/* =====================
+   BASE
+   ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+/* =====================
+   LAYOUT
+   ===================== */
+.container {
+  width: 100%;
+  max-width: 620px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+ 
+/* =====================
+   HEADER / LOGO
+   ===================== */
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+ 
+.logo__accent { color: var(--accent); }
+ 
+.logo__dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-left: 4px;
+  align-self: flex-start;
+  margin-top: 6px;
+  animation: pulse 2.8s ease-in-out infinite;
+}
+ 
+.header__tagline {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+ 
+/* =====================
+   SEARCH SECTION
+   ===================== */
+.search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+ 
+/* Botões de tipo (email / telefone) */
+.search-type { display: flex; gap: 4px; }
+ 
+.type-btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 4px 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+ 
+.type-btn:hover         { color: var(--text); border-color: var(--border); }
+.type-btn.active        { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+ 
+/* Campo de busca */
+.search-box { display: flex; flex-direction: column; }
+ 
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+}
+ 
+.search-input {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: var(--text);
+  caret-color: var(--accent);
+  background: none;
+  border: none;
+  outline: none;
+}
+ 
+.search-input::placeholder { color: #333; }
+ 
+/* Botão lupa */
+.search-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.2s var(--ease);
+}
+ 
+.search-btn:hover  { background: var(--accent); color: var(--bg); transform: scale(1.05); }
+.search-btn:active { transform: scale(0.97); }
+ 
+.search-icon { width: 20px; height: 20px; }
+ 
+/* Linha animada embaixo do input */
+.search-line {
+  height: 1px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+ 
+.search-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+ 
+.search-box:focus-within .search-line::after { transform: scaleX(1); }
+ 
+/* Dica embaixo */
+.search-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+ 
+.hint-key {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+ 
+/* =====================
+   ANIMAÇÕES
+   ===================== */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+ 
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+.header         { animation: fadeUp 0.7s var(--ease) both; }
+.search-section { animation: fadeUp 0.7s var(--ease) 0.15s both; }
+ 
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+ 
+.search-btn.loading .search-icon { animation: spin 0.8s linear infinite; }
